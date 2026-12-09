@@ -173,15 +173,18 @@ function view(state){
 
 async function startVoter(){
   const saved = store.get('bd-voted');
-  if (saved){ $('donePick').textContent = saved + '님'; view('done'); return; }
   try {
     const cfg = await get({});
     cands = cfg.candidates || [];
-    if (!cfg.open){ view('closed'); return; }
     const st = await get({action:'status', device});
-    if (st.voted){ $('donePick').textContent = st.pick ? st.pick + '님' : '이미 투표했어요'; view('done'); return; }
+    if (st.voted){ $('donePick').textContent = saved ? saved + '님' : (st.pick ? st.pick + '님' : '이미 투표했어요'); view('done'); return; }
+    if (saved) store.set('bd-voted', '');
+    if (!cfg.open){ view('closed'); return; }
     view('stepMe');
-  } catch(e){ $('loading').textContent = '투표함에 연결하지 못했어요. 새로고침 해주세요.'; }
+  } catch(e){
+    if (saved){ $('donePick').textContent = saved + '님'; view('done'); return; }
+    $('loading').textContent = '투표함에 연결하지 못했어요. 새로고침 해주세요.';
+  }
 }
 
 $('back').onclick = () => { me = ''; pick = ''; view('stepMe'); window.scrollTo(0, 0); };
