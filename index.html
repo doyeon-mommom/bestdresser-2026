@@ -162,7 +162,7 @@ function buttons(el, list, selected, onPick){
 
 function view(state){
   ['loading','stepMe','stepPick','done','closed'].forEach(id => show(id, id === state));
-  if (state === 'stepMe') buttons($('gridMe'), cands, me, n => { me = n; pick = ''; view('stepPick'); });
+  if (state === 'stepMe') buttons($('gridMe'), cands, me, n => { me = n; pick = ''; view('stepPick'); window.scrollTo(0, 0); });
   if (state === 'stepPick'){
     $('meLabel').textContent = me + '님으로 투표해요';
     buttons($('gridPick'), cands.filter(n => n !== me), pick, n => { pick = n; view('stepPick'); });
@@ -184,7 +184,7 @@ async function startVoter(){
   } catch(e){ $('loading').textContent = '투표함에 연결하지 못했어요. 새로고침 해주세요.'; }
 }
 
-$('back').onclick = () => { me = ''; pick = ''; view('stepMe'); };
+$('back').onclick = () => { me = ''; pick = ''; view('stepMe'); window.scrollTo(0, 0); };
 $('send').onclick = async () => {
   if (!me || !pick) return;
   $('send').disabled = true; $('send').textContent = '보내는 중…'; $('err').textContent = '';
